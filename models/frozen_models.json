@@ -1,5 +1,5 @@
 {
-  "frozen_on": "2026-11-07",
+  "frozen_on": "2026-11-28",
   "features": [
     "AQI",
     "season_day",
@@ -14,6 +14,7 @@
   "trained_on_winters": [
     2018,
     2019,
+    2020,
     2021,
     2022,
     2023,

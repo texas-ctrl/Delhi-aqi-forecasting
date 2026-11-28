@@ -7,3 +7,7 @@ raw_data/**/Raw_Data_2017_*.csv
 aqi_target/2025/* (1).xlsx
 # Unrelated demo video accidentally saved in the AQI target folder.
 aqi_target/2026/instagram_story_dual_hyperlapse.mp4
+/tmp/
+/output/
+/MSO2057.acl
+~$*.docx
