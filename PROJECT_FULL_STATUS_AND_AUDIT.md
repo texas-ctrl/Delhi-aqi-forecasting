@@ -2,7 +2,7 @@
 
 **Updated:** 1 December 2026
 **Local project:** `C:\Users\Deepak\Desktop\aqi-forecasting`
-**GitHub:** No commit or push was made.
+**GitHub:** Published to `main` on 1 December 2026 (commit `6de60fb`).
 
 ## Scope and source status
 
@@ -62,7 +62,7 @@ The separate clearance analysis has 485 development rows starting ≥301 with kn
 
 ## Refreshed outputs
 
-The rerun refreshed the processed hourly files, daily labels, onset dates, EDA plots, model artifacts and metadata, result tables/plots, and dashboard replay CSVs. Rainfall diagnostic: 960 usable forecast origins. Replay export: 962 daily rows and 37,152 hourly rows through 31 March 2026. The figure-generation script completed and verified the notebook's transition and alert counts. The 2026 workbook is included as author-verified. Manuscript drafts in `output/` were not updated; their tables, figures, and prose must be reconciled with these current results before submission. No commit or GitHub push was made.
+The rerun refreshed the processed hourly files, daily labels, onset dates, EDA plots, model artifacts and metadata, result tables/plots, and dashboard replay CSVs. Rainfall diagnostic: 960 usable forecast origins. Replay export: 962 daily rows and 37,152 hourly rows through 31 March 2026. The figure-generation script completed and verified the notebook's transition and alert counts. The 2026 workbook is included as author-verified. Manuscript drafts in `output/` were not updated; their tables, figures, and prose must be reconciled with these current results before submission. The audited project changes were pushed to GitHub `main` in commit `6de60fb`.
 
 ## Author details supplied
 

@@ -1,7 +1,7 @@
 # Data refresh and full rerun checklist
 
 **Refresh date:** 1 December 2026
-**No commit or GitHub push was made.**
+**Published:** GitHub `main`, commit `6de60fb` (1 December 2026).
 
 ## Source and processed data
 
@@ -36,4 +36,4 @@
 
 - [ ] Reconcile the Word manuscript's tables, figures, and claims with the refreshed outputs; manuscript files were not modified.
 - [ ] A source-level CPCB bulletin audit of every hourly observation was not performed. The 2026 source status here reflects the author's verification.
-- [ ] No GitHub commit or push has been made.
+- [x] Published the audited changes to GitHub `main` as commit `6de60fb`.

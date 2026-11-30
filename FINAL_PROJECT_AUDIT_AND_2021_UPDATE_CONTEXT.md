@@ -2,7 +2,7 @@
 
 **Audit completed:** 1 December 2026  
 **Repository:** `C:\Users\Deepak\Desktop\aqi-forecasting`  
-**GitHub:** no commit or push was made.
+**GitHub:** published to `main` on 1 December 2026 (commit `6de60fb`).
 
 ## What the project currently contains
 
@@ -101,4 +101,4 @@ The AQI ≥250 comparator is a project baseline, not an official CPCB/CAQM actio
 
 Removed only redundant derived outputs with no active references: the obsolete 2018–2025 aggregate CSV pair, the unused `anand_vihar_2025_merged.csv`, the duplicate figure, and empty intermediate render folders. Source workbooks, raw station data, the 2021 reconstruction/proxy archive, paper drafts, and paper assets were retained.
 
-The manuscript drafts in `output/` remain unreconciled; several versions exist and none was selected as authoritative. This audit does not claim that the paper is publication-ready or that every AQI value has been independently validated against bulletins. The author confirmed the 2026 workbooks; no row-by-row external audit was performed. No GitHub push was made.
+The manuscript drafts in `output/` remain unreconciled; several versions exist and none was selected as authoritative. This audit does not claim that the paper is publication-ready or that every AQI value has been independently validated against bulletins. The author confirmed the 2026 workbooks; no row-by-row external audit was performed. The audited project changes were pushed to GitHub `main` in commit `6de60fb`.
