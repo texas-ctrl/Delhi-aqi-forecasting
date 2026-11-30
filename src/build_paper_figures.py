@@ -1,6 +1,7 @@
-"""Build the three paper figures from the latest saved project outputs.
+"""Build paper figures from the refreshed notebook outputs.
 
-Run after Notebook 03 so its chronological replay scores and REV figure are current.
+Run after Notebook 03. The 2025–26 held-out split is included; prior inspection
+of its results means it is not an unseen or prospective evaluation.
 """
 
 from pathlib import Path
@@ -15,13 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper_figures"
 OUT.mkdir(exist_ok=True)
 
-
-# Figure 1: exact-endpoint AQI state transitions.
+# Figure 1: exact-endpoint AQI state transitions across all included winters.
 daily = pd.read_csv(
     ROOT / "processed_data" / "daily_4pm_winter_labels.csv",
     index_col=0,
     parse_dates=True,
 )
+if daily["season"].max() != 2025 or len(daily) != 962:
+    raise ValueError("Expected 962 daily origins through winter 2025–26")
 known = daily["AQI"].notna() & daily["AQI_at_plus_48h"].notna()
 state = pd.DataFrame(index=daily.index[known])
 state["start_high"] = daily.loc[known, "AQI"].ge(301)
@@ -41,65 +43,85 @@ ax.set_ylabel("AQI at 4 PM forecast origin")
 ax.set_title(f"Delhi AQI state transitions at +48 h (n={len(state)})")
 for i in range(2):
     for j in range(2):
-        text_color = "white" if row_share[i, j] >= 55 else "black"
+        color = "white" if row_share[i, j] >= 55 else "black"
         ax.text(j, i, f"{counts[i, j]}\n{row_share[i, j]:.1f}% of row",
-                ha="center", va="center", color=text_color, fontsize=13, fontweight="bold")
+                ha="center", va="center", color=color, fontsize=13, fontweight="bold")
 fig.colorbar(im, ax=ax, label="Share within starting-AQI group (%)")
 fig.savefig(OUT / "fig01_aqi_transition_matrix.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
+# Figure 2: compare fixed alert cutoffs on held-out winter 2025–26.
+replay = pd.read_csv(ROOT / "app_data" / "daily_winter.csv", parse_dates=["Timestamp"])
+holdout = replay.loc[replay["season"].eq(2025)].copy()
 
-# Figure 2: evaluate alerts using the chronological 2025–26 replay scores.
-replay = pd.read_csv(ROOT / "app_data" / "daily_winter.csv", index_col=0, parse_dates=True)
-test = replay[replay["season"].eq(2025)]
-panels = [
-    ("Exact +48 h", "risk_exact", "AQI_at_plus_48h", 0.3, 301),
-    ("Any hour within +48 h", "risk_any", "reached_301_any_hour", 0.4, 1),
-]
+def confusion_counts(frame, target, eligible, prediction):
+    eligible = eligible & frame[target].notna() & prediction.notna()
+    y = frame.loc[eligible, target].astype(int)
+    pred = prediction.loc[eligible].astype(int)
+    return [
+        int(((pred == 1) & (y == 1)).sum()),
+        int(((pred == 1) & (y == 0)).sum()),
+        int(((pred == 0) & (y == 1)).sum()),
+    ]
 
-fig, axes = plt.subplots(1, 2, figsize=(10.8, 5.2), sharey=False, constrained_layout=True)
-for ax, (title, risk_col, outcome_col, cutoff, threshold) in zip(axes, panels):
-    eligible = test["AQI"].lt(301) & test[risk_col].notna() & test[outcome_col].notna()
-    part = test.loc[eligible].copy()
-    if outcome_col == "AQI_at_plus_48h":
-        actual = part[outcome_col].ge(threshold)
-    else:
-        actual = part[outcome_col].eq(1)
-    alerts = [part[risk_col].ge(cutoff), part["AQI"].ge(250)]
-    names = [f"Model (p ≥ {cutoff})", "AQI ≥ 250 rule"]
-    caught = [int((alert & actual).sum()) for alert in alerts]
-    false_alarms = [int((alert & ~actual).sum()) for alert in alerts]
-    positives = int(actual.sum())
-    expected = (14, 13, 19) if outcome_col == "AQI_at_plus_48h" else (16, 15, 23)
-    if (caught[0], caught[1], positives) != expected:
-        raise ValueError(
-            f"Unexpected current {title} counts: caught={caught}, positives={positives}; "
-            f"expected={expected}. Check Notebook 03 outputs before using these figures."
-        )
+holdout["exact_label"] = np.where(
+    holdout["AQI"].notna() & holdout["AQI_at_plus_48h"].notna() & holdout["AQI"].lt(301),
+    holdout["AQI_at_plus_48h"].ge(301).astype(float), np.nan,
+)
+holdout["any_label"] = holdout["reached_301_any_hour"]
+eligible_start = holdout["AQI"].lt(301)
+exact_model = confusion_counts(
+    holdout, "exact_label", eligible_start & holdout["risk_exact"].notna(), holdout["risk_exact"].ge(0.3)
+)
+exact_rule = confusion_counts(
+    holdout, "exact_label", eligible_start & holdout["risk_exact"].notna(), holdout["AQI"].ge(250)
+)
+any_model = confusion_counts(
+    holdout, "any_label", eligible_start & holdout["risk_any"].notna(), holdout["risk_any"].ge(0.4)
+)
+any_rule = confusion_counts(
+    holdout, "any_label", eligible_start & holdout["risk_any"].notna(), holdout["AQI"].ge(250)
+)
+expected = ([13, 6, 6], [13, 6, 6], [16, 2, 7], [15, 4, 8])
+observed = (exact_model, exact_rule, any_model, any_rule)
+if observed != expected:
+    raise ValueError(f"Holdout alert counts changed: {observed}; review notebook outputs")
 
-    y = np.arange(2)
-    ax.barh(y, caught, color=["#6f263d", "#777777"], height=0.58)
-    ax.set_yticks(y, names)
-    ax.invert_yaxis()
-    ax.set_xlim(0, max(positives, max(caught)) + 3)
-    ax.set_xlabel("Positive forecast days caught")
+fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.8), constrained_layout=True, sharey=True)
+labels = ["Caught high days", "False alarms", "Missed high days"]
+colors = ["#7A2338", "#C09A59", "#777777"]
+for ax, title, pair in zip(
+    axes,
+    ["Exact AQI at +48 h", "Any high hour within +48 h"],
+    [(exact_model, exact_rule), (any_model, any_rule)],
+):
+    x = np.arange(len(labels))
+    width = 0.36
+    ax.bar(x - width / 2, pair[0], width, label="Model", color="#7A2338")
+    ax.bar(x + width / 2, pair[1], width, label="AQI ≥250 rule", color="#C09A59")
+    ax.set_xticks(x, labels, rotation=12, ha="right")
     ax.set_title(title)
-    ax.grid(axis="x", alpha=0.22)
-    for i, (hit, fa) in enumerate(zip(caught, false_alarms)):
-        ax.text(hit + 0.15, i, f"{hit}/{positives} caught; {fa} false alarms", va="center", fontsize=9)
-    ax.text(0.02, -0.20, f"{len(part)} eligible days", transform=ax.transAxes, fontsize=9)
-fig.suptitle("2025–26 retrospective evaluation: fixed alert rules", fontsize=14, fontweight="bold")
+    ax.grid(axis="y", alpha=0.2)
+    for bars in ax.containers:
+        ax.bar_label(bars, padding=2)
+axes[0].set_ylabel("Forecast days (n=28)")
+axes[1].legend(frameon=False)
+fig.suptitle("2025–26 held-out winter: fixed alert rules")
 fig.savefig(OUT / "fig02_holdout_alert_comparison.png", dpi=300, bbox_inches="tight")
+fig.savefig(OUT / "fig02_holdout_alert_comparison.svg", bbox_inches="tight")
 plt.close(fig)
 
-
-# Figure 3 is made directly by Notebook 03 from chronological predictions.
+# Figure 3: decision value using chronological development predictions only.
 rev_source = ROOT / "results" / "rev_curves.png"
 if not rev_source.exists():
     raise FileNotFoundError("Run Notebook 03 first to create results/rev_curves.png")
 shutil.copy2(rev_source, OUT / "fig03_locked_relative_value.png")
 
+old_numbering = OUT / "fig02_locked_relative_value.png"
+if old_numbering.exists():
+    old_numbering.unlink()
+
 print(f"Saved current paper figures to {OUT}")
 print("Transition counts (start low/high by future low/high):")
 print(matrix.to_string())
-print("2025–26 alert counts checked against expected current results.")
+print("Held-out alert confusion counts (TP, FP, FN):", observed)

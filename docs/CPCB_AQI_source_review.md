@@ -3,6 +3,8 @@
 **Reviewed:** 8 November 2026
 **Purpose:** Source notes for the Delhi AQI forecasting manuscript. This checks CPCB's National AQI technical report, the public CCR portal and selected CPCB daily bulletins. It is not a row-by-row audit of every hourly observation in the project files.
 
+> **Data update (30 November 2026):** The author replaced the 2021 January–December city-level workbooks and verified the January–September 2026 workbooks. Both are included in the current analysis. This source review has not independently checked every updated 2021 or 2026 hourly value against bulletins; verification status for 2026 is based on the author's confirmation.
+
 ## Main finding
 
 The supplied `FINAL-REPORT_AQI_.pdf` is CPCB's 2014–15 technical report establishing the National Air Quality Index (NAQI). It is an official and useful source for the national AQI design and pollutant breakpoints. It is not a current GRAP order and it does not, by itself, prove how every historical hourly value in the CCR repository was produced.
@@ -66,7 +68,7 @@ Selected CPCB Delhi-NCR bulletins report:
 | 11 Nov 2021 | 411 | Severe | 36 |
 | 12 Nov 2021 | 471 | Severe | 36 |
 
-These bulletins confirm that CPCB's published values cross category thresholds and that station availability can vary day to day. They do not validate the January–September 2021 values in the project's historical workbook. I did not verify the specific 20 August 2021 bulletin/value cited in older project notes from an accessible CPCB bulletin during this review. Do not repeat that date/value as externally confirmed until the exact CPCB PDF is located and checked.
+These bulletins confirm that CPCB's published values cross category thresholds and that station availability can vary day to day. They did not validate the January–September values in the pre-correction 2021 workbook. The author has since replaced the 2021 workbook set, but this review has not checked each updated hourly value against bulletins. I did not verify the specific 20 August 2021 bulletin/value cited in older project notes from an accessible CPCB bulletin during this review. Do not repeat that date/value as externally confirmed until the exact CPCB PDF is located and checked.
 
 ## Current GRAP context as checked on 8 November 2026
 
@@ -84,11 +86,11 @@ The paper's target AQI ≥301 spans Stage II and the more severe categories. A t
 ## Consequences for the research paper
 
 1. Describe 301 as **“Very Poor or worse”**; AQI ≥301 includes AQI values in the Severe category too.
-2. Lead with the updated onset results: 136/382 (35.6%) of known exact +48-hour forecasts that start below 301 are positive, and 165/363 (45.5%) of known any-hour forecasts are positive. In the state table, 428/564 (76%) high +48-hour endpoints were already high at 4 PM. These denominators are forecast days and include persistence where stated.
+2. Use the refreshed local counts only with their correct labels: 114/357 (31.9%) known exact +48-hour forecasts starting below 301 are positive; 140/338 (41.4%) known any-hour forecasts are positive. In the state table, 359/473 (75.9%) high +48-hour endpoints were already high at 4 PM. These are forecast-day counts, not unique events.
 3. Say the 4 PM target is a **time-stamped CCR AQI record**. CPCB bulletins call their daily AQI an average over the previous 24 hours at 4 PM; do not call it an instantaneous reading.
 4. Explain the city-average and source-agency caveats from the CCR portal. Do not claim the six-monitor average independently reproduces the official city AQI.
-5. The current project includes winter 2020–21 and uses the CPCB city AQI values as supplied, without a year-specific mask or exclusion. The earlier six-station PM proxy comparison is not an independent validation and is not used to reconstruct the official target. This inclusion decision does not claim that each hourly CPCB value was independently checked against a bulletin.
-6. The refreshed notebooks report 962 4 PM winter rows, 382 known exact +48-hour onset labels (136 positive), 363 known any-hour +48-hour labels (165 positive), and 81 distinct threshold onsets. These are local notebook results, not counts independently verified by this source review. The post-hoc clearance task should use its own eligible-row denominator.
+5. The current project includes corrected 2021 data in winter 2020–21 and uses CPCB city AQI values as supplied. The earlier six-station PM proxy comparison is not an independent validation and is not used to reconstruct the official target. Inclusion does not mean each hourly CPCB value was independently checked against a bulletin.
+6. The refreshed notebooks use 962 4 PM winter origins in winter-start years 2018–2025, with 385 known exact +48-hour forecasts starting below 301 (133 positive), 366 known any-hour +48-hour forecasts (163 positive), and 79 distinct threshold onsets. These are local notebook results, not counts independently verified by this source review. The post-hoc clearance task uses its own eligible-row denominator. The author-verified 2026 workbooks are included in the 2025–26 held-out winter evaluation; the results were examined in earlier project analysis and should not be called unseen or prospective.
 7. A complete validation of all years would require matching each project date to the correct CPCB bulletin and accounting for station availability, timestamp, city aggregation and missing-data rules. This review spot-checks selected official bulletins; it does not claim that full audit is complete.
 
 ## Primary sources
