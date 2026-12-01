@@ -370,5 +370,7 @@ with tab_about:
 
     The model inputs are city AQI, winter day, temperature, relative humidity and wind speed. It does not forecast a numeric AQI value. Historical probability fields are shown only where the saved table contains a value.
 
+    **Published research:** [Beyond Persistence: Understanding and Forecasting High-AQI Transitions in Delhi](https://doi.org/10.5281/zenodo.24722796) — Zenodo preprint, 1 December 2026. DOI: 10.5281/zenodo.24722796.
+
     The manual scenario tab applies the frozen model dated **{meta['frozen_on']}** to user-entered values. **Limits:** this page does not connect to the CPCB website or retrieve live readings. The probabilities are experimental research outputs, not official forecasts, health advice, or policy recommendations. See the project paper and README for study design and evaluation details.
     """)
