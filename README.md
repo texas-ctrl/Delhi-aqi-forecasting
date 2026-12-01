@@ -116,4 +116,4 @@ Delhi AQI and PM2.5 forecasting studies already exist. The literature search in 
 
 ## Rights and reuse
 
-The published paper is available under CC BY 4.0 on Zenodo. That license does not automatically extend to this repository's code, third-party datasets or reference documents. See [rights and attribution notes](docs/RIGHTS.md).
+The published paper is available under CC BY 4.0 on Zenodo. Original project code is licensed under the [MIT License](LICENSE). Third-party datasets, publications, reference documents and other non-code research artifacts are outside the MIT license scope. See [rights and attribution notes](docs/RIGHTS.md).
