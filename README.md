@@ -6,7 +6,8 @@ This project studies CPCB city-level hourly AQI in Delhi alongside hourly pollut
 
 ## Research publication
 
-**Beyond Persistence: Understanding and Forecasting High-AQI Transitions in Delhi**  
+**Beyond Persistence: Understanding and Forecasting High-AQI Transitions in Delhi**
+
 Tejas Gautam · 2026 · Preprint published on Zenodo
 
 [Read the paper and download the PDF on Zenodo](https://doi.org/10.5281/zenodo.24722796) · [DOI: 10.5281/zenodo.24722796](https://doi.org/10.5281/zenodo.24722796)
