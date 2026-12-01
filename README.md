@@ -1,6 +1,23 @@
 # Delhi AQI Forecasting
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722796.svg)](https://doi.org/10.5281/zenodo.24722796)
+
 This project studies CPCB city-level hourly AQI in Delhi alongside hourly pollutant and weather readings averaged across six monitoring stations. It asks whether information available at 4 PM can indicate a high-AQI outcome in the coming hours. The source series runs through September 2026. The project is a research prototype, not an official warning service.
+
+## Research publication
+
+**Beyond Persistence: Understanding and Forecasting High-AQI Transitions in Delhi**  
+Tejas Gautam · 2026 · Preprint published on Zenodo
+
+[Read the paper and download the PDF on Zenodo](https://doi.org/10.5281/zenodo.24722796) · [DOI: 10.5281/zenodo.24722796](https://doi.org/10.5281/zenodo.24722796)
+
+### Abstract
+
+Delhi’s winter air pollution often remains high for several days, but anticipating further deterioration poses a different forecasting challenge. This study examines eight winters of hourly Air Quality Index (AQI) data to investigate whether AQI can be predicted to reach 301 or above exactly 48 hours after starting below this threshold. Of 562 high-AQI outcomes, 76% were already high 48 hours earlier. A compact machine learning model using current AQI, seasonal timing, temperature, humidity and wind speed achieved a ROC AUC of 0.834 when evaluated on successive historical winters. In winter 2025–26, its exact 48-hour alerts matched a simple AQI-based rule. These findings highlight the importance of evaluating new high-AQI transitions separately when developing and assessing air-quality forecasting systems.
+
+### Recommended citation
+
+Gautam, T. (2026). *Beyond Persistence: Understanding and Forecasting High-AQI Transitions in Delhi* [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.24722796
 
 ## Research question
 
